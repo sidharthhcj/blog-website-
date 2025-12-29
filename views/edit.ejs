@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Blog</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+    }
+
+    .container {
+      width: 450px;
+      margin: 80px auto;
+      padding: 25px;
+      background: #fff;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+    }
+
+    textarea {
+      height: 120px;
+      resize: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #28a745;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Edit Blog</h2>
+
+  <form action="/update-blog/<%= blog._id %>" method="POST" enctype="multipart/form-data">
+
+    <label>Title</label>
+    <input type="text" name="title" value="<%= blog.title %>" required>
+
+    <label>Description</label>
+    <textarea name="description" required><%= blog.description %></textarea>
+
+    <label>Change Image (optional)</label>
+    <input type="file" name="image">
+
+    <% if(blog.image){ %>
+      <p>Current Image:</p>
+      <img src="/uploads/<%= blog.image %>" width="100%">
+    <% } %>
+
+    <button type="submit">Update Blog</button>
+  </form>
+
+</div>
+
+</body>
+</html>

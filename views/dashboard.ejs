@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+    }
+    .container {
+      width: 800px;
+      margin: 30px auto;
+    }
+    .blog {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+    }
+    img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+    }
+    button {
+      margin-right: 8px;
+      padding: 6px 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Your Blogs</h2>
+
+  <a href="/form"><button>Create Blog</button></a>
+  <a href="/logout"><button>Logout</button></a>
+
+  <hr><br>
+
+  <% blogs.forEach(blog => { %>
+    <div class="blog">
+      <h3><%= blog.title %></h3>
+
+      <% if(blog.image){ %>
+        <img src="/uploads/<%= blog.image %>">
+      <% } %>
+
+      <p><%= blog.description %></p>
+
+      <p>Likes: <%= blog.likes %></p>
+
+      <!-- Buttons -->
+      <form action="/like/<%= blog._id %>" method="POST" style="display:inline">
+        <button>👍 Like</button>
+      </form>
+
+      <form action="/unlike/<%= blog._id %>" method="POST" style="display:inline">
+        <button>👎 Unlike</button>
+      </form>
+
+      <a href="/edit/<%= blog._id %>">
+        <button>✏️ Edit</button>
+      </a>
+
+      <form action="/delete/<%= blog._id %>" method="POST" style="display:inline">
+        <button>🗑 Delete</button>
+      </form>
+    </div>
+  <% }) %>
+
+</div>
+
+</body>
+</html>
